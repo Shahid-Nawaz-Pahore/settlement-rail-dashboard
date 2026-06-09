@@ -5,7 +5,10 @@
 //     (the backend must allow this frontend's origin via ALLOWED_ORIGIN).
 //   - unset (local dev)                  -> relative paths, proxied to :3000
 //     by CRA's "proxy" field (no CORS preflight in dev).
-const API_BASE = (process.env.REACT_APP_API_URL || '').replace(/\/+$/, '');
+export const API_BASE = (process.env.REACT_APP_API_URL || '').replace(
+  /\/+$/,
+  '',
+);
 
 const url = (path) => `${API_BASE}${path}`;
 

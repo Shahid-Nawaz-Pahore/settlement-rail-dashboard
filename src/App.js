@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { api } from './api';
+import { api, API_BASE } from './api';
 import SubmitForm from './components/SubmitForm';
 import ReconciliationPanel from './components/ReconciliationPanel';
 import SettlementsTable from './components/SettlementsTable';
@@ -53,8 +53,11 @@ function App() {
 
         {!backendUp && (
           <div className="mb-6 rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-200">
-            Cannot reach the API at <code>http://localhost:3000</code>. Start the
-            backend with <code>npm run start:dev</code>.
+            Cannot reach the API at{' '}
+            <code>{API_BASE || 'http://localhost:3000 (dev proxy)'}</code>.{' '}
+            {API_BASE
+              ? "Check the API is running and that its ALLOWED_ORIGIN includes this dashboard's origin (CORS)."
+              : 'Start the backend with npm run start:dev.'}
           </div>
         )}
 
