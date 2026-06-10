@@ -4,6 +4,7 @@ import SubmitForm from './components/SubmitForm';
 import ReconciliationPanel from './components/ReconciliationPanel';
 import SettlementsTable from './components/SettlementsTable';
 import SettlementDrawer from './components/SettlementDrawer';
+import DvpPanel from './components/DvpPanel';
 import StatCard from './components/StatCard';
 import { WalletIcon, LayersIcon, HourglassIcon, BoltIcon } from './components/icons';
 import { usdc } from './lib/format';
@@ -104,6 +105,10 @@ function App() {
               onSelect={(s) => setSelectedId(s.id)}
             />
           </div>
+        </div>
+
+        <div className="mt-6">
+          <DvpPanel />
         </div>
 
         <SettlementDrawer

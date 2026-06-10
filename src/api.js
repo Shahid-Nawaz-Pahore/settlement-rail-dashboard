@@ -59,4 +59,22 @@ export const api = {
   getBalance: () => fetch(url('/ledger/balance')).then(parse),
 
   runReconciliation: () => fetch(url('/reconciliation')).then(parse),
+
+  // ---- DvP (Delivery-vs-Payment) escrow ----
+  dvpFund: (body) =>
+    fetch(url('/settlements/dvp'), {
+      method: 'POST',
+      headers: JSON_HEADERS,
+      body: JSON.stringify(body),
+    }).then(parse),
+
+  dvpRelease: (instructionId) =>
+    fetch(url(`/settlements/dvp/${encodeURIComponent(instructionId)}/release`), {
+      method: 'POST',
+    }).then(parse),
+
+  dvpGetDeal: (instructionId) =>
+    fetch(url(`/settlements/dvp/${encodeURIComponent(instructionId)}`)).then(
+      parse,
+    ),
 };
